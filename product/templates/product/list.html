@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load lbfilters %}
+{% block title %}Products | {% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card-columns">
+            {% for product in products %}
+            <div class="card">
+                <a href="{% url 'product:detail' product.slug %}">
+                    <img class="card-img-top" src="{{ product.image.url }}" alt="{{ product.name }}">
+                </a>
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.short_description }}</p>
+                    <div class="container product-price-block text-center">
+                        {% if product.sale_price %}
+                        <span class="product-price">
+                            {{ product.sale_price|adjust_price }}
+                        </span>
+                        <span class="product-old-price text-muted">
+                            {{ product.price|adjust_price }}
+                        </span>
+                        {% else %}
+                        <span class="product-price">
+                            {{ product.price|adjust_price }}
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-light-custom text-center">
+                    <a href="{% url 'product:detail' product.slug %}" class="btn btn-primary btn-sm m-1 btn-block">
+                        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                        Buy
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<div class="row mt-3">
+    <div class="col">
+        {% include 'partials/_pagination.html' %}
+    </div>
+</div>
+{% endblock %}

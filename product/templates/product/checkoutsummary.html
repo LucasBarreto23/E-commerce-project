@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load lbfilters %}
+{% block title %}Checkout Summary | {% endblock %}
+{% block content %}
+<div class="row mb-5">
+    <div class="col-lg">
+        <h2>Summary of your purchase</h2>
+        <p class="lead">User information</p>
+        <p>If you need to edit it, <a href="{% url 'profile:create' %}">click here</a></p>
+        <dl class="row">
+            <dt class="col-lg-2">First name:</dt>
+            <dd class="col-lg-4">{{ user.first_name }}</dd>
+            <dt class="col-lg-2">Last name:</dt>
+            <dd class="col-lg-4">{{ user.last_name }}</dd>
+            <dt class="col-lg-2">Age:</dt>
+            <dd class="col-lg-4">{{ user.profile.age }}</dd>
+            <dt class="col-lg-2">Date of birth:</dt>
+            <dd class="col-lg-4">{{ user.profile.birth_date }}</dd>
+            <dt class="col-lg-2">CPF:</dt>
+            <dd class="col-lg-4">{{ user.profile.cpf }}</dd>
+            <dt class="col-lg-2">Email:</dt>
+            <dd class="col-lg-4">{{ user.email }}</dd>
+        </dl>
+        <p class="lead">Address information</p>
+        <p>If you need to edit it, <a href="{% url 'profile:create' %}">click here</a></p>
+        <dl class="row">
+            <dt class="col-lg-2">Address:</dt>
+            <dd class="col-lg-4">{{ user.profile.address }}</dd>
+            <dt class="col-lg-2">Number:</dt>
+            <dd class="col-lg-4">{{ user.profile.number }}</dd>
+            <dt class="col-lg-2">Complement:</dt>
+            <dd class="col-lg-4">{{ user.profile.complement }}</dd>
+            <dt class="col-lg-2">Neighborhood:</dt>
+            <dd class="col-lg-4">{{ user.profile.neighborhood }}</dd>
+            <dt class="col-lg-2">City:</dt>
+            <dd class="col-lg-4">{{ user.profile.city }}</dd>
+            <dt class="col-lg-2">State:</dt>
+            <dd class="col-lg-4">{{ user.profile.state }}</dd>
+            <dt class="col-lg-2">CEP:</dt>
+            <dd class="col-lg-4">{{ user.profile.cep }}</dd>
+        </dl>
+    </div>
+</div>
+<div class="row mt-3">
+    <div class="col">
+        <h3>Cart summary</h3>
+        <p class="lead">The products, quantities, and prices you chose.</p>
+        {% include 'partials/_cart.html' %}
+    </div>
+</div>
+<div class="row mt-3">
+    <div class="col">
+        <p class="lead text-center"><span class="font-weight-bold">Cart total:</span>
+            {{ cart|cart_totals|adjust_price }}</p>
+    </div>
+</div>
+<div class="row">
+    <div class="col">
+        <a class="btn btn-block btn-primary btn-lg" href="{% url 'order:saveorder' %}">
+            Place order and pay
+        </a>
+    </div>
+</div>
+{% endblock %}

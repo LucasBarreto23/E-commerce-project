@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load lbfilters %}
+{% block title %}{{ product.name }} | {% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg">
+        <div class="row no-gutters">
+            <div class="col-lg-12">
+                {% if product.image %}
+                <img class="img-fluid" src="{{ product.image.url }}">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg">
+        <div class="mt-4 mt-lg-0">
+            <h1 class="h2">{{ product.name }}</h1>
+            <p class="lead">{{ product.short_description }}</p>
+            <p class="lead">
+                {% if product.sale_price %}
+                <span id="variation-price-promo" class="lead product-price">
+                    {{ product.sale_price|adjust_price }}
+                </span>
+                <span id="variation-price" class="lead product-old-price text-muted">
+                    {{ product.price|adjust_price }}
+                </span>
+                {% else %}
+                <span id="variation-price" class="lead product-price">
+                    {{ product.price|adjust_price }}
+                </span>
+                {% endif %}
+            </p>
+            <form action="{% url 'product:addtocart' %}" id="form-add-to-cart">
+                <div class="form-group">
+                    <select id="select-variants" name="vid" class="form-control form-control-lg">
+                        {% for variant in product.variant_set.all %}
+                        {% if variant.sale_price %}
+                        <option data-price="{{ variant.price|adjust_price }}"
+                            data-sale-price="{{ variant.sale_price|adjust_price }}"
+                            value="{{ variant.id }}">
+                            {% if variant.name %}
+                            {{ variant.name }}
+                            {% else %}
+                            {{ variant }}
+                            {% endif %}
+                        </option>
+                        {% else %}
+                        <option data-price="{{ variant.price|adjust_price }}" value="{{ variant.id }}">
+                            {% if variant.name %}
+                            {{ variant.name }}
+                            {% else %}
+                            {{ variant }}
+                            {% endif %}
+                        </option>
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="text-left">
+                    <button type="submit" class="btn btn-primary btn-lg btn-block">
+                        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                        Add to cart
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="mt-5 mb-5">
+            <h2 class="text-center">{{ product.name }}</h2>
+            {{ product.long_description|linebreaks }}
+        </div>
+    </div>
+</div>
+{% endblock %}
