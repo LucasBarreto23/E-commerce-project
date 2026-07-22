@@ -59,13 +59,14 @@ class Profile(models.Model):
         error_messages = {}
         submitted_cpf = self.cpf or None
         saved_cpf = None
-
         profile = Profile.objects.filter(cpf=submitted_cpf).first()
 
         if profile:
             saved_cpf = profile.cpf
+
             if saved_cpf is not None and self.pk != profile.pk:
-                error_messages['cpf'] = 'CPF already exists.'
+                error_messages['cpf'] = 'This CPF already exists'
+
 
         if not valida_cpf(self.cpf):
             error_messages['cpf'] = 'Enter a valid CPF'

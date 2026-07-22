@@ -14,7 +14,7 @@ class ProductList(ListView):
     model = models.Product
     template_name = 'product/list.html'
     context_object_name = 'products'
-    paginate_by = 10
+    paginate_by = 7
     ordering = ['-id']
 
 

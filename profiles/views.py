@@ -138,10 +138,6 @@ class Create(BaseProfile):
         return self.rendered
 
 
-class Update(View):
-    def get(self, *args, **kwargs):
-        return HttpResponse('Update')
-
 
 class Login(View):
     def post(self, *args, **kwargs):
