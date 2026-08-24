@@ -18,6 +18,3 @@ management, and relational data modeling.
 - Bootstrap 4 + Crispy Forms
 - HTML / CSS / vanilla JS
 
-## Status
-🚧 Actively in development — core shopping flow (cart → checkout → order) is 
-functional; UI polish and additional features are ongoing.
